@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  # CHANGE: Give the deployment a unique name
+  name: face-classifier-deployment 
+  labels:
+    # CHANGE: Use different label keys/values
+    tier: production
+    service: olivetti-service
+spec:
+  # CHANGE: Increase replicas to satisfy the "ensure 3 replicas are running" requirement
+  replicas: 3 
+  selector:
+    matchLabels:
+      tier: production
+  template:
+    metadata:
+      labels:
+        tier: production
+    spec:
+      containers:
+      - name: classifier-container
+        # NOTE: They must use their own Docker Hub image path here!
+        image: g25ai1065/olivetti-app:v1
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5000
+        # OPTION: Adding resources makes the file more professional and unique
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
