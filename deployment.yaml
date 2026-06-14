@@ -21,7 +21,7 @@ spec:
       containers:
       - name: classifier-container
         # NOTE: They must use their own Docker Hub image path here!
-        image: g25ai1065/olivetti-app:v1
+        image: g25ai1065/olivetti-app:latest
         imagePullPolicy: Always
         ports:
         - containerPort: 5000
